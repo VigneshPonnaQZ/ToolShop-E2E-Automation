@@ -10,6 +10,7 @@ import { ComparisonPage } from "../../pages/ComparisonPage";
 import { FavoritesPage } from "../../pages/FavoritesPage";
 import { CheckoutPage } from "../../pages/CheckoutPage";
 import { InvoicePage } from "../../pages/InvoicePage";
+import { RentalsPage } from "../../pages/RentalsPage";
 
 type TestFixtures = {
   homePage: HomePage;
@@ -23,6 +24,7 @@ type TestFixtures = {
   favoritesPage: FavoritesPage;
   checkoutPage: CheckoutPage;
   invoicePage: InvoicePage;
+  rentalsPage: RentalsPage;
 };
 
 export const test = base.extend<TestFixtures>({
@@ -79,6 +81,10 @@ export const test = base.extend<TestFixtures>({
   invoicePage: async ({ page }, use) => {
     const invoicePage = new InvoicePage(page);
     await use(invoicePage);
+  },
+  rentalsPage: async ({ page }, use) => {
+    const rentalsPage = new RentalsPage(page);
+    await use(rentalsPage);
   },
 });
 

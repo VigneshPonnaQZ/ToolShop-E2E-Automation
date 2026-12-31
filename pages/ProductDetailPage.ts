@@ -1,4 +1,4 @@
-import { type Page } from "@playwright/test";
+import { type Page, expect } from "@playwright/test";
 import { BasePage } from "./BasePage";
 
 export class ProductDetailPage extends BasePage {
@@ -21,6 +21,7 @@ export class ProductDetailPage extends BasePage {
   readonly productSpecifications = this.page.getByTestId("product-specs");
   readonly cartSuccessMessage = this.page.locator('[role="alert"]');
   readonly outOfStockMessage = this.page.getByTestId("out-of-stock");
+  readonly cartLink = this.page.getByTestId("nav-cart");
 
   constructor(page: Page) {
     super(page);
@@ -48,5 +49,13 @@ export class ProductDetailPage extends BasePage {
 
   async addProductToComparison(): Promise<void> {
     await this.addToCompareButton.click();
+  }
+
+  async verifyCartCount(count: string): Promise<void> {
+    await expect(this.cartLink).toHaveText(count);
+  }
+
+  async openCart(): Promise<void> {
+    await this.cartLink.click();
   }
 }
