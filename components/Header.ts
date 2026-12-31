@@ -73,4 +73,8 @@ export class Header {
   async navigateToHome(): Promise<void> {
     await this.homeLink.click();
   }
+
+  async openRentals(): Promise<void> {
+    await this.rentalsLink.click();
+  }
 }

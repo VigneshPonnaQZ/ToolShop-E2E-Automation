@@ -39,6 +39,9 @@ export class HomePage extends BasePage {
 
   readonly ecoFriendlyFilter = this.page.getByTestId("eco-friendly-filter");
   readonly cartQuantity = this.page.getByTestId("cart-quantity");
+  productLink(productName: string): Locator {
+    return this.page.getByRole("link", { name: productName });
+  }
 
   // SearchBar compatibility getters
   get searchInput(): Locator {
@@ -210,5 +213,9 @@ async getProductCO2Ratings(): Promise<string[]> {
 
   async getProductNames(): Promise<string[]> {
     return this.productCard.getProductNames();
+  }
+
+  async openProductByName(productName: string): Promise<void> {
+    await this.productLink(productName).click();
   }
 }

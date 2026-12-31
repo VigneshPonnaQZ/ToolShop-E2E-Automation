@@ -1,4 +1,4 @@
-import { type Page } from "@playwright/test";
+import { type Page, type Locator } from "@playwright/test";
 import { BasePage } from "./BasePage";
 
 export class CartPage extends BasePage {
@@ -17,6 +17,16 @@ export class CartPage extends BasePage {
   readonly emptyCartMessage = this.page.getByText("The cart is empty. Nothing to display.");
 
   readonly productQuantityInput = this.page.getByTestId("product-quantity");
+
+  removeProductLink(productName: string): Locator {
+    return this.page.locator("tbody tr").filter({ hasText: productName }).locator(".btn");
+  }
+
+  readonly discountAmount = this.page.getByTestId("cart-discount");
+
+  readonly discountLabel = this.page.locator("tbody tr").filter({ hasText: "- $22.60" }).locator("strong");
+
+  readonly discountLabel2 = this.page.getByText("Discount (15%)", { exact: true });
 
   constructor(page: Page) {
     super(page);
@@ -42,5 +52,9 @@ export class CartPage extends BasePage {
   async getProductQuantities(): Promise<string[]> {
     const quantityInputs = await this.productQuantityInput.all();
     return Promise.all(quantityInputs.map((input) => input.inputValue()));
+  }
+
+  async removeProductByName(productName: string): Promise<void> {
+    await this.removeProductLink(productName).click();
   }
 }
