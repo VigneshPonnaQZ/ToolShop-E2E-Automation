@@ -1,4 +1,4 @@
-import { type Page } from "@playwright/test";
+import { type Page, type Locator } from "@playwright/test";
 import { BasePage } from "./BasePage";
 
 export class ProductDetailPage extends BasePage {
@@ -21,6 +21,13 @@ export class ProductDetailPage extends BasePage {
   readonly productSpecifications = this.page.getByTestId("product-specs");
   readonly cartSuccessMessage = this.page.locator('[role="alert"]');
   readonly outOfStockMessage = this.page.getByTestId("out-of-stock");
+  relatedProductLink(productName: string): Locator {
+    return this.page.getByRole("link", { name: productName });
+  }
+  readonly productPrice2 = this.page.locator(".price-section").locator("span").nth(0);
+  relatedProductName(productName: string): Locator {
+    return this.page.locator(".row").filter({ hasText: "Related products" }).getByText(productName, { exact: true });
+  }
 
   constructor(page: Page) {
     super(page);
@@ -48,5 +55,9 @@ export class ProductDetailPage extends BasePage {
 
   async addProductToComparison(): Promise<void> {
     await this.addToCompareButton.click();
+  }
+
+  async openRelatedProduct(productName: string): Promise<void> {
+    await this.relatedProductLink(productName).click();
   }
 }
