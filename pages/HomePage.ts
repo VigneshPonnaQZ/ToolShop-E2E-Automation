@@ -39,6 +39,8 @@ export class HomePage extends BasePage {
 
   readonly ecoFriendlyFilter = this.page.getByTestId("eco-friendly-filter");
   readonly cartQuantity = this.page.getByTestId("cart-quantity");
+  readonly categoryHeading = this.page.getByTestId("page-title");
+  readonly firstProductHeading = this.page.locator(".card").first().locator(".card-title");
 
   // SearchBar compatibility getters
   get searchInput(): Locator {
