@@ -22,6 +22,8 @@ export class Header {
   readonly frenchLanguage: Locator;
   readonly dutchLanguage: Locator;
   readonly turkishLanguage: Locator;
+  readonly cart: Locator;
+  readonly cart2: Locator;
 
   constructor(page: Page) {
     this.homeLink = page.getByTestId("nav-home");
@@ -46,6 +48,8 @@ export class Header {
     this.frenchLanguage = page.getByTestId("lang-fr");
     this.dutchLanguage = page.getByTestId("lang-nl");
     this.turkishLanguage = page.getByTestId("lang-tr");
+    this.cart = page.getByTestId("nav-cart");
+    this.cart2 = page.getByTestId("nav-cart");
   }
 
   async openCategories(): Promise<void> {
@@ -72,5 +76,9 @@ export class Header {
 
   async navigateToHome(): Promise<void> {
     await this.homeLink.click();
+  }
+
+  async openCart(): Promise<void> {
+    await this.cart.click();
   }
 }
